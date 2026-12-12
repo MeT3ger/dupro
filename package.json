@@ -1,0 +1,39 @@
+{
+  "name": "dupro",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild app.js --bundle --outdir=dist --loader:.woff2=file --loader:.woff=file --minify",
+    "start": "npm run build && node server.js",
+    "test": "npm run build && node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "codemirror": "^6.0.2",
+    "express": "^5.3.0",
+    "lib0": "^0.2.121",
+    "lucide": "^1.91.0",
+    "pyodide": "^314.0.8",
+    "ws": "^8.23.2",
+    "y-codemirror.next": "^0.3.6",
+    "y-protocols": "^1.0.7",
+    "y-websocket": "^3.1.0",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2"
+  },
+  "private": true
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>dupro · Совместный Python</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" title="Новая комната"
+        ><img src="/mark.svg" width="36" alt="" />dupro</a
+      >
+      <span class="divider"></span
+      ><span class="room">Комната <b id="room"></b></span>
+      <span id="status">Подключение</span>
+      <div class="space"></div>
+      <div id="people"></div>
+      <button id="invite"><i data-lucide="user-plus"></i>Пригласить</button>
+    </header>
+    <main>
+      <section class="workspace">
+        <div class="bar">
+          <span class="file"
+            ><svg viewBox="0 0 24 24" width="21" aria-hidden="true">
+              <path
+                fill="#66b6f4"
+                d="M12 1Q6 1 6 4v3h6v1H4Q1 8 1 13t4 5V15q0-4 4-4h6q3 0 3-3V4q0-3-6-3"
+              />
+              <path
+                fill="#ffd45c"
+                transform="rotate(180 12 12)"
+                d="M12 1Q6 1 6 4v3h6v1H4Q1 8 1 13t4 5V15q0-4 4-4h6q3 0 3-3V4q0-3-6-3"
+              />
+              <circle cx="9" cy="4" r="1" />
+              <circle cx="15" cy="20" r="1" /></svg
+            >main.py</span
+          >
+          <div class="space"></div>
+          <button id="expand" class="icon" title="Развернуть редактор">
+            <i data-lucide="maximize-2"></i>
+          </button>
+          <button class="primary" id="run" disabled>
+            <i data-lucide="play"></i>Запустить<kbd>Ctrl ↵</kbd>
+          </button>
+        </div>
+        <div id="editor"></div>
+        <div class="foot">
+          <span>Python 3</span>
+          <div class="space"></div>
+          <span id="position">Стр 1, Стлб 1</span><span>UTF-8</span>
+        </div>
+        <div class="bar console">
+          <i data-lucide="square-terminal"></i>Консоль<span id="badge"></span>
+          <div class="space"></div>
+          <button class="icon" title="Очистить консоль" id="clear">
+            <i data-lucide="trash-2"></i></button
+          ><button
+            class="icon"
+            title="Свернуть или раскрыть консоль"
+            id="collapse"
+          >
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+        <pre id="output" aria-live="polite"></pre>
+      </section>
+      <aside>
+        <div class="bar">
+          <i data-lucide="book-open"></i>Задача
+          <div class="space"></div>
+          <button id="templates">
+            <i data-lucide="layers"></i>Шаблоны<i
+              data-lucide="chevron-down"
+            ></i>
+          </button>
+        </div>
+        <article>
+          <div class="art"><img src="/bot.svg" alt="" /></div>
+          <div class="row">
+            <h1 id="title"></h1>
+            <button id="edit" title="Изменить задачу" class="icon">
+              <i data-lucide="pencil"></i>
+            </button>
+          </div>
+          <p id="description"></p>
+          <h3>Входные данные</h3>
+          <div class="data">
+            <pre id="input"></pre>
+            <button class="icon" title="Скопировать ввод" data-copy="input">
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+          <h3>Ожидаемый вывод</h3>
+          <div class="data">
+            <pre id="expected"></pre>
+            <button class="icon" title="Скопировать вывод" data-copy="expected">
+              <i data-lucide="copy"></i>
+            </button>
+          </div>
+        </article>
+        <footer>
+          <button id="create"><i data-lucide="plus"></i>Создать задачу</button>
+        </footer>
+      </aside>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <button class="icon" id="close" title="Закрыть">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form></form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

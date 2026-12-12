@@ -1,0 +1,5 @@
+*
+!package*.json
+!app.js
+!server.js
+!public/
