@@ -1,0 +1,19 @@
+name: Check dupro
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: docker build -t dupro .
+      - run: |
+          docker run -d -p 127.0.0.1:3100:3000 dupro
+          curl --retry 5 --retry-connrefused --fail http://127.0.0.1:3100/ > /dev/null
